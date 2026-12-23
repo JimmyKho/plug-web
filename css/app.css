@@ -110,7 +110,10 @@ h1 { text-wrap: balance; }
 #canvas { width: 100%; height: auto; display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .term { cursor: crosshair; }
 .term circle.pad { fill: var(--brass); stroke: var(--brass-edge); stroke-width: 2; }
-.term:hover circle.pad, .term.sel circle.pad { stroke: var(--accent); stroke-width: 3; }
+.term:hover circle.pad, .term.sel circle.pad, .term:focus-visible circle.pad { stroke: var(--accent); stroke-width: 3; }
+.term:focus, .wire-g:focus { outline: none; }
+.term:focus-visible circle.halo { opacity: 1; animation: none; stroke-dasharray: none; }
+.wire-g:focus-visible .wire { filter: drop-shadow(0 0 3px var(--danger)); }
 .term.sel circle.halo { opacity: 1; }
 .term circle.halo { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; stroke-dasharray: 4 4; animation: spin 1.6s linear infinite; }
 @keyframes spin { to { stroke-dashoffset: -16; } }

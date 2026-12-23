@@ -61,9 +61,11 @@ export function detectShort(comp, wires) {
 
 /** True when any wire's colour does not match the single conductor its net carries. */
 export function colourFault(comp, wires) {
-  const allOn = Object.fromEntries(comp.toggles.map(t => [t.key, true]));
-  const n = buildNets(comp, wires, allOn);
-  return wires.some(w => { const tags = n(w.a); return tags.size === 1 && !tags.has(COLOR_TAG[w.color]); });
+  // Checked in every switch position: a strapper or switched live is only tagged in some of them.
+  return toggleCombos(comp).some(combo => {
+    const n = buildNets(comp, wires, combo);
+    return wires.some(w => { const tags = n(w.a); return tags.size === 1 && !tags.has(COLOR_TAG[w.color]); });
+  });
 }
 
 /**

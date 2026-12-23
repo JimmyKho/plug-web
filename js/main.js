@@ -102,7 +102,12 @@ document.querySelectorAll('.swatch').forEach(b => b.addEventListener('click', ()
 }));
 $('btnTest').addEventListener('click', () => test(comp().toggles[0].key));
 $('btnUndo').addEventListener('click', () => { state.wires.pop(); state.sel = null; state.steps = null; invalidate(); render(); });
-$('btnReset').addEventListener('click', () => { clearBench(); invalidate(); render(); });
+$('btnReset').addEventListener('click', () => {
+  const sc = state.scenario && ALL_SCENARIOS.find(s => s.id === state.scenario);
+  clearBench();
+  state.wires = (sc && sc.preset || []).map(w => ({ ...w }));   // a call-out goes back to how it was found
+  invalidate(); render();
+});
 $('btnResetMcb').addEventListener('click', resetMcb);
 $('btnLabels').addEventListener('click', () => { state.labels = state.labels === 'mark' ? 'train' : 'mark'; saveLabels(); render(); });
 $('btnSteps').addEventListener('click', toggleSteps);

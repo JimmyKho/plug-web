@@ -17,6 +17,11 @@ for (const c of Object.values(COMPONENTS)) {
 }
 // every pre-faulted scenario must report a fault or warning, not OK
 for (const s of ALL_SCENARIOS.filter(s => s.preset)) expect(`preset ${s.id}`, run(s.comp, s.preset), /^(fail|warn)/);
+// a correct circuit with any one wire in the wrong colour must be caught, in whichever switch position that wire is live
+for (const c of Object.values(COMPONENTS)) c.solution.forEach((s, i) => {
+  const wires = c.solution.map((w, j) => W(w.a, w.b, j !== i ? w.color : w.color === 'E' ? 'L' : 'E'));
+  expect(`recolour ${c.id} ${s.a}-${s.b}`, run(c.id, wires, c.id === 'twoway' ? { on: true, b: false } : { on: true }), 'warn');
+});
 // shorts
 expect('L-N short trips', run('socket', [W('SUP_L', 'SK_L', 'L'), W('SUP_N', 'SK_L', 'N')]), 'TRIP');
 expect('2-way short in other position trips', run('twoway', [W('SUP_L', 'SA_COM', 'L'), W('SA_L1', 'SB_L1', 'L'), W('SB_COM', 'SUP_N', 'N')], { on: true, b: false }), 'TRIP');
